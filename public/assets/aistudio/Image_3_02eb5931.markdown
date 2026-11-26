@@ -1,0 +1,234 @@
+---
+name: Obsidian Kinetic
+colors:
+  surface: '#101319'
+  surface-dim: '#101319'
+  surface-bright: '#36393f'
+  surface-container-lowest: '#0b0e13'
+  surface-container-low: '#191c21'
+  surface-container: '#1d2025'
+  surface-container-high: '#272a30'
+  surface-container-highest: '#32353b'
+  on-surface: '#e1e2ea'
+  on-surface-variant: '#c0caae'
+  inverse-surface: '#e1e2ea'
+  inverse-on-surface: '#2d3036'
+  outline: '#8a947a'
+  outline-variant: '#414a34'
+  surface-tint: '#8bdc00'
+  primary: '#ffffff'
+  on-primary: '#1f3700'
+  primary-container: '#9ffb06'
+  on-primary-container: '#447000'
+  inverse-primary: '#406900'
+  secondary: '#48f7c2'
+  on-secondary: '#003829'
+  secondary-container: '#08daa7'
+  on-secondary-container: '#005a43'
+  tertiary: '#ffffff'
+  on-tertiary: '#283043'
+  tertiary-container: '#dae2fb'
+  on-tertiary-container: '#5c6479'
+  error: '#ffb4ab'
+  on-error: '#690005'
+  error-container: '#93000a'
+  on-error-container: '#ffdad6'
+  primary-fixed: '#9ffb06'
+  primary-fixed-dim: '#8bdc00'
+  on-primary-fixed: '#102000'
+  on-primary-fixed-variant: '#2f4f00'
+  secondary-fixed: '#50fdc8'
+  secondary-fixed-dim: '#1ee0ad'
+  on-secondary-fixed: '#002116'
+  on-secondary-fixed-variant: '#00513c'
+  tertiary-fixed: '#dae2fb'
+  tertiary-fixed-dim: '#bec6de'
+  on-tertiary-fixed: '#131b2d'
+  on-tertiary-fixed-variant: '#3f475a'
+  background: '#101319'
+  on-background: '#e1e2ea'
+  surface-variant: '#32353b'
+typography:
+  display:
+    fontFamily: Space Grotesk
+    fontSize: 56px
+    fontWeight: '700'
+    lineHeight: 64px
+    letterSpacing: -0.04em
+  headline-lg:
+    fontFamily: Space Grotesk
+    fontSize: 40px
+    fontWeight: '600'
+    lineHeight: 48px
+    letterSpacing: -0.03em
+  headline-lg-mobile:
+    fontFamily: Space Grotesk
+    fontSize: 30px
+    fontWeight: '600'
+    lineHeight: 38px
+    letterSpacing: -0.025em
+  headline-md:
+    fontFamily: Space Grotesk
+    fontSize: 28px
+    fontWeight: '600'
+    lineHeight: 36px
+    letterSpacing: -0.02em
+  headline-sm:
+    fontFamily: Space Grotesk
+    fontSize: 20px
+    fontWeight: '500'
+    lineHeight: 28px
+    letterSpacing: -0.015em
+  title-md:
+    fontFamily: Space Grotesk
+    fontSize: 16px
+    fontWeight: '600'
+    lineHeight: 24px
+    letterSpacing: -0.01em
+  body-lg:
+    fontFamily: Inter
+    fontSize: 18px
+    fontWeight: '400'
+    lineHeight: 28px
+    letterSpacing: -0.01em
+  body-md:
+    fontFamily: Inter
+    fontSize: 15px
+    fontWeight: '400'
+    lineHeight: 24px
+    letterSpacing: -0.005em
+  body-sm:
+    fontFamily: Inter
+    fontSize: 13px
+    fontWeight: '400'
+    lineHeight: 20px
+    letterSpacing: 0em
+  label-md:
+    fontFamily: Space Grotesk
+    fontSize: 12px
+    fontWeight: '600'
+    lineHeight: 16px
+    letterSpacing: 0.06em
+  label-sm:
+    fontFamily: Space Grotesk
+    fontSize: 11px
+    fontWeight: '500'
+    lineHeight: 14px
+    letterSpacing: 0.08em
+rounded:
+  sm: 0.25rem
+  DEFAULT: 0.5rem
+  md: 0.75rem
+  lg: 1rem
+  xl: 1.5rem
+  full: 9999px
+spacing:
+  gutter: 1.5rem
+  gutter-mobile: 1rem
+  margin: 3rem
+  margin-mobile: 1.25rem
+  space-xs: 0.25rem
+  space-sm: 0.5rem
+  space-md: 1rem
+  space-lg: 1.5rem
+  space-xl: 2.5rem
+---
+
+## Brand & Style
+
+The design system projects precision engineering, high-throughput capability, and computational elegance. Built for a next-generation AI/ML developer portfolio, it balances the disciplined austerity of Linear, the infrastructural clarity of Vercel, and the tactile refinement of Apple interface design.
+
+### Design Principles
+- **Sub-atomic Precision:** Every container, badge, and interactive token adheres to strict pixel alignments, 1px hairline delimiters, and deliberate micro-interactions.
+- **Electric Lucidity:** Vibrant spectral accents cut through deep obsidian architecture, directing cognitive focus straight to computational benchmarks, project artifacts, and code.
+- **Atmospheric Layering:** Depth is constructed through stacked luminosity and glass diffusion rather than opaque solids or skeuomorphic bevels.
+- **Engineering-First Rigor:** Technical metadata, model architectures, and performance metrics receive primary visual hierarchy using calculated monospace accents alongside modern geometric typography.
+
+## Colors
+
+The palette relies on absolute darkness punctured by hyper-saturated luminescent signals.
+
+### Core Canvas & Surfaces
+- **Canvas Base:** `#080B10` — Pure void base, eliminating visual fatigue and maximizing contrast.
+- **Surface Elevation 1:** `#0F141C` — Resting level for baseline modules, structural grids, and code blocks.
+- **Surface Elevation 2:** `#151C26` — Interactive surfaces, hover targets, cards, and modal dialogs.
+- **Surface Glass Overlay:** `rgba(15, 20, 28, 0.72)` with active background blur (`backdrop-blur-md`).
+
+### Accents & Signifiers
+- **Primary Energy (`#A3FF12`):** Electric Lime. Reserved for decisive calls-to-action, active model execution indicators, primary progress metrics, and sharp kinetic accents.
+- **Secondary Spectral (`#00D9A6`):** Cyber Emerald / Cyan Teal. Used for telemetry data, secondary tags, success states, and mathematical/inference visualizers.
+- **Tertiary Structural (`#1E2638`):** Deep Slate border matrix. Defines mechanical bounds, hairline separators, and empty track surfaces.
+- **Active Structural Border (`rgba(163, 255, 18, 0.20)`): Applied on focused states, active cards, and spotlight borders.
+
+### Text Contrast Tiers
+- **Text High-Contrast:** `#F1F5F9` (96% luminance) — Headlines, dynamic figures, active code tokens.
+- **Text Muted:** `#94A3B8` (70% luminance) — Prose copy, narrative descriptions, secondary specs.
+- **Text Subtle:** `#475569` (45% luminance) — Timestamps, metadata keys, inactive indices.
+
+## Typography
+
+Typography acts as an interface between computational output and structural narrative.
+
+- **Headlines & Technical Labels (`Space Grotesk`):** Engineered with tight tracking (`-0.02em` to `-0.04em`) to simulate high-density telemetry readouts and clean brutalist precision. Uppercase transformations are used on labels (`label-md`, `label-sm`) with expansive letter-spacing (`0.06em` to `0.08em`) for metric categorizations, status badges, and architecture layers.
+- **Continuous Reading & Body Text (`Inter`):** Deployed across all descriptive paragraphs, case study retrospectives, and interface values. Tight negative letter-spacing ensures optimal optical grouping against dark surfaces, preventing optical glow artifacts common in high-contrast interfaces.
+
+## Layout & Spacing
+
+The layout is built on a disciplined 12-column adaptive fluid grid engineered for desktop displays up to 1280px max-width, contracting gracefully across viewports.
+
+### Grid Anatomy
+- **Desktop (>= 1024px):** 12 columns, 1.5rem (`24px`) gutters, 3rem (`48px`) margins. Full multi-column dashboard presentation for model pipelines, live demos, and dual-column technical readouts.
+- **Tablet (768px - 1023px):** 8 columns, 1.25rem (`20px`) gutters, 2rem (`32px`) margins. Sidebar navigation collapses to a high-density floating dock or top bar.
+- **Mobile (< 768px):** 4 columns, 1rem (`16px`) gutters, 1.25rem (`20px`) margins. Modular cards stack vertically into a linear stream.
+
+### Spacing Rules
+- Spacing inside compound components (cards, pills, buttons) conforms strictly to binary multiples: `space-xs` (4px), `space-sm` (8px), and `space-md` (16px).
+- Section breaks and macro architecture utilize `space-xl` (40px) or aggregated offsets to establish strong visual pacing without arbitrary decorative whitespace.
+
+## Elevation & Depth
+
+Visual hierarchy does not depend on diffuse black drop-shadows; instead, it uses luminous edge detection, back-surface refraction, and directional glow.
+
+### Stratified Elevation Architecture
+1. **Layer 0 (Canvas Void):** `#080B10`. Passive baseline. Recessed background grids or subtle radial noise masks.
+2. **Layer 1 (Card Matrix):** Background `#0F141C` with a 1px uniform perimeter of `#1E2638`. No shadow in resting state.
+3. **Layer 2 (Floating Glass & Active Modules):** Background `rgba(21, 28, 38, 0.75)` supported by `backdrop-filter: blur(16px)` and a directional top highlight border: `linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(30, 38, 56, 0.4) 100%)`.
+4. **Layer 3 (Spotlight Glow & Modals):** Accent-driven illumination. When an active model card or featured repo is engaged, apply a concentrated radial bleed:
+   - Primary Glow: `box-shadow: 0 0 24px -4px rgba(163, 255, 18, 0.12), 0 8px 32px -8px rgba(0, 0, 0, 0.8)`.
+   - Secondary Glow: `box-shadow: 0 0 24px -4px rgba(0, 217, 166, 0.12), 0 8px 32px -8px rgba(0, 0, 0, 0.8)`.
+
+## Shapes
+
+The geometric system utilizes Level 2 roundedness (`0.5rem` / `8px` baseline), scaling up contextually to balance sharp technical ergonomics with polished hardware aesthetics.
+
+### Radius Application Matrix
+- **Micro Tokens & Form Controls (`0.5rem` / `8px`):** Input fields, inline code snippets, segmented switches, and small buttons.
+- **Card Containers & Modules (`1rem` / `16px`):** Project showcases, metric dashboards, and code execution frames.
+- **Hero Windows & Dialogs (`1.5rem` / `24px`):** Large visual panels, multi-step pipeline demonstrations, and modal sheets.
+- **Status Pills & System Badges (`9999px`):** Telemetry status chips, tech tags, and quick-filter switches retain full pill roundedness to contrast cleanly against rectangular structural grids.
+
+## Components
+
+### Buttons
+- **Primary Kinetic:** Background `#A3FF12`, text `#080B10`, font `Space Grotesk` medium, height `40px`, padding `0 20px`, radius `8px`. Hover: `filter: brightness(1.08)`, subtle glow `0 0 16px rgba(163, 255, 18, 0.40)`. Active: scale transform `0.98`.
+- **Secondary Ghost Surface:** Background `rgba(21, 28, 38, 0.8)`, border `1px solid #1E2638`, text `#F1F5F9`. Hover: border `1px solid rgba(163, 255, 18, 0.35)`, background `#151C26`.
+- **Minimal Text/Icon:** Background transparent, text `#94A3B8`. Hover: text `#A3FF12`.
+
+### Chips & Pill Badges
+- **Status Indicator:** Full pill radius (`9999px`), height `24px`, padding `0 10px`, background `rgba(15, 20, 28, 0.9)`, border `1px solid #1E2638`. Contains an inline 6px glowing dot (`#A3FF12` for online/active, `#00D9A6` for inference complete).
+- **Tech Stack Badges:** Font `Space Grotesk` (`11px`, tracking `0.06em`), text `#94A3B8`, border `1px solid #1E2638`, background `rgba(8, 11, 16, 0.6)`. Hover: text `#F1F5F9`, border `rgba(0, 217, 166, 0.4)`.
+
+### Cards & Project Containers
+- Built on `1rem` radius. Surface `#0F141C` framed with a hairline 1px `#1E2638` border.
+- Dynamic hover state: The border transitions to `rgba(163, 255, 18, 0.25)` accompanied by a subtle cursor-following ambient gradient or soft spotlight glow. Header titles use `Space Grotesk` (`headline-sm`), metadata uses `Inter` (`body-sm`).
+
+### Input Fields & Search Bars
+- Background `#080B10`, border `1px solid #1E2638`, radius `8px`, height `42px`, padding `0 14px`, text `#F1F5F9`, placeholder text `#475569`.
+- Focus state: Border `1px solid #A3FF12`, ring outline `0 0 0 1px rgba(163, 255, 18, 0.2)`.
+
+### Selection Controls (Checkboxes & Radios)
+- Dimension `18px x 18px`, radius `4px` (checkbox) or `9999px` (radio). Surface `#0F141C`, border `1px solid #1E2638`.
+- Checked state: Background `#A3FF12`, checkmark icon `#080B10`, border `#A3FF12`.
+
+### Terminal & Code Blocks
+- Background `#080B10`, border `1px solid #1E2638`, radius `12px`, padding `16px`. Header features a simulated title bar with muted terminal window indicators and an action to copy the code block, with confirmation triggering a transient `#00D9A6` text flash.

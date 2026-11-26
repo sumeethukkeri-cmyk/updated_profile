@@ -1,0 +1,343 @@
+import { Project, SkillItem, Certificate, CodeforcesStats } from '../types';
+
+export const PERSONAL_INFO = {
+  name: 'Sumeet Hukkeri',
+  role: 'AI/ML Student | Developer | Problem Solver',
+  university: 'REVA University',
+  degree: 'B.Tech in Artificial Intelligence & Machine Learning',
+  year: '2nd Year (2023 – 2027)',
+  location: 'Bengaluru, Karnataka, India',
+  email: 'sumeethukkeri@gmail.com',
+  github: 'https://github.com/sumeethukkeri',
+  linkedin: 'https://linkedin.com/in/sumeethukkeri',
+  codeforces: 'https://codeforces.com/profile/sumeet_hukkeri',
+  headline: 'I build practical digital solutions, explore intelligent technologies, and solve challenging programming problems.',
+  bio: 'I am a 2nd-year B.Tech Artificial Intelligence and Machine Learning undergraduate at REVA University. My engineering ethos blends strong theoretical computer science foundations with hands-on software development. From architecting responsive web applications to engineering predictive machine learning models and optimizing algorithms in C++, I am constantly pushing myself to solve real-world problems with code.',
+};
+
+export const PROJECTS: Project[] = [
+  {
+    id: 'foodhub',
+    title: 'FoodHub – Food Ordering Website',
+    subtitle: 'Responsive Web Application & Interactive Menu Ordering Experience',
+    category: 'Web Development',
+    description: 'A clean, modern, and high-performance digital food ordering interface designed with pixel-perfect responsive layouts, dynamic food card filtering, and an intuitive checkout flow.',
+    longDescription: 'FoodHub is a frontend web application created to demonstrate core software engineering principles in modern web design. Designed with mobile-first CSS architecture, semantic HTML5, and fluid responsiveness, the platform features delicious meal catalogs, category filtering, a live bill calculator, interactive quantity selectors, and simulated instant order delivery tracking.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI', 'Flexbox / Grid', 'Local State'],
+    metrics: [
+      { label: 'Page Load', value: '<0.4s' },
+      { label: 'Lighthouse Score', value: '98/100' },
+      { label: 'Breakpoints', value: 'Mobile + Tablet + Desktop' },
+    ],
+    githubUrl: 'https://github.com/sumeethukkeri/foodhub-ordering-web',
+    demoType: 'foodhub',
+    highlights: [
+      'Engineered structured layouts with semantic HTML5 and modern CSS3 custom properties.',
+      'Designed responsive UI cards with smooth hover transitions, quantity counters, and modal previews.',
+      'Implemented dynamic cart management and real-time total order calculation without heavy frameworks.',
+      'Optimized asset loading and typography for fast rendering across all viewport sizes.',
+    ],
+    imagePlaceholder: {
+      bgGradient: 'from-amber-500/20 via-orange-500/10 to-[#0F141C]',
+      icon: 'UtensilsCrossed',
+      badge: 'FRONTEND · CSS ARCHITECTURE',
+    },
+  },
+  {
+    id: 'road-risk-analysis',
+    title: 'AI-Based Road Risk Analysis',
+    subtitle: 'Machine Learning Hazard Modeling & Geospatial Risk Heatmap Engine',
+    category: 'Machine Learning',
+    description: 'An intelligent predictive platform that analyzes historical traffic telemetry, road curvature, weather variables, and lighting conditions to evaluate accident probabilities and visualize GIS risk heatmaps.',
+    longDescription: 'Road accidents present a persistent urban safety crisis. This project constructs an end-to-end Machine Learning pipeline utilizing Pandas, NumPy, and Scikit-learn to classify hazardous road segments based on environmental features, vehicle speeds, and junction density. Results are dynamically rendered onto interactive Folium maps embedded in a responsive Streamlit dashboard for urban planning and route safety insights.',
+    technologies: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'Streamlit', 'Folium', 'Data Analysis'],
+    metrics: [
+      { label: 'Model Accuracy', value: '89.2%' },
+      { label: 'Telemetry Features', value: '14 Variables' },
+      { label: 'GIS Mapping', value: 'Interactive Folium' },
+    ],
+    githubUrl: 'https://github.com/sumeethukkeri/ai-road-risk-analysis',
+    demoType: 'roadrisk',
+    highlights: [
+      'Processed and cleaned structured multi-source traffic telemetry and environmental hazard datasets.',
+      'Trained Random Forest and Logistic Regression classifiers to predict segmental road risk tiers (Low, Medium, High).',
+      'Engineered geospatial choropleth and cluster heatmaps using Folium for visual incident density.',
+      'Built a live simulation dashboard in Streamlit allowing users to test weather and curvature scenario impact.',
+    ],
+    imagePlaceholder: {
+      bgGradient: 'from-emerald-500/20 via-teal-500/10 to-[#0F141C]',
+      icon: 'ShieldAlert',
+      badge: 'AI/ML · GEOSPATIAL INTELLIGENCE',
+    },
+  },
+  {
+    id: 'cp-journey',
+    title: 'Competitive Programming Journey',
+    subtitle: 'Algorithmic Problem Solving, C++ Templates & Data Structure Optimization',
+    category: 'Algorithms & Data Structures',
+    description: 'An active engineering repository comprising optimized C++ implementations of advanced data structures, graph traversals, and dynamic programming solutions tested across Codeforces and LeetCode.',
+    longDescription: 'A disciplined, continuous log of competitive programming mastery. Contains benchmarked C++20 algorithmic templates, custom implementations of Segment Trees, Disjoint Set Union (DSU), Dijkstra shortest paths, Knapsack variations, and Bit manipulation techniques engineered to beat strict time-limit constraints (O(N log N) / O(N)).',
+    technologies: ['C++', 'DSA', 'Algorithms', 'STL', 'Dynamic Programming', 'Graph Theory', 'Time Complexity'],
+    metrics: [
+      { label: 'Problems Solved', value: '320+' },
+      { label: 'Language', value: 'C++20 / STL' },
+      { label: 'Peak Rating', value: '1420 Specialist' },
+    ],
+    githubUrl: 'https://github.com/sumeethukkeri/competitive-programming',
+    demoType: 'cp',
+    highlights: [
+      'Authored battle-tested C++ templates featuring fast I/O, modular arithmetic, and standard graph algorithms.',
+      'Systematically conquered 320+ problems ranging from Greedy heuristics to multi-dimensional Dynamic Programming.',
+      'Achieved consistent rating growth on Codeforces through analytical time-complexity reduction.',
+      'Implemented clean, commented reference algorithms for Graph Traversals (BFS, DFS, Dijkstra, TopoSort).',
+    ],
+    imagePlaceholder: {
+      bgGradient: 'from-[#A3FF12]/20 via-lime-500/10 to-[#0F141C]',
+      icon: 'Cpu',
+      badge: 'C++ · ALGORITHMS & DSA',
+    },
+  },
+];
+
+export const SKILLS_DATA: SkillItem[] = [
+  // Programming
+  {
+    name: 'C++',
+    category: 'Programming',
+    level: 'Advanced / Core',
+    iconName: 'Binary',
+    description: 'Primary language for competitive programming, STL algorithms, templates, memory management, and high-performance computing.',
+    tags: ['C++20', 'STL', 'Algorithms', 'Pointers'],
+  },
+  {
+    name: 'Python',
+    category: 'Programming',
+    level: 'Proficient',
+    iconName: 'CodeXml',
+    description: 'Core tool for Machine Learning workflows, automated data processing scripts, algorithmic prototyping, and backend logic.',
+    tags: ['OOP', 'Scripting', 'Virtualenv', 'Pip'],
+  },
+
+  // Frontend
+  {
+    name: 'HTML5',
+    category: 'Frontend',
+    level: 'Proficient',
+    iconName: 'Layout',
+    description: 'Semantic markup, accessible DOM structure, modern audio/video integration, and SEO-friendly document outlines.',
+    tags: ['Semantic Web', 'DOM', 'Accessibility'],
+  },
+  {
+    name: 'CSS3',
+    category: 'Frontend',
+    level: 'Proficient',
+    iconName: 'Palette',
+    description: 'Advanced responsive design, Flexbox, CSS Grid layouts, keyframe animations, custom properties, and modern styling.',
+    tags: ['Flexbox', 'Grid', 'Transitions', 'Animations'],
+  },
+  {
+    name: 'JavaScript',
+    category: 'Frontend',
+    level: 'Intermediate',
+    iconName: 'FileCode2',
+    description: 'ES6+ syntax, asynchronous programming (Promises, async/await), DOM manipulation, event loops, and client-side logic.',
+    tags: ['ES6+', 'Async/Await', 'DOM Events'],
+  },
+
+  // Database
+  {
+    name: 'SQL',
+    category: 'Database',
+    level: 'Proficient',
+    iconName: 'Database',
+    description: 'Relational data query design, complex multi-table joins, subqueries, aggregations, and constraint management.',
+    tags: ['Queries', 'Joins', 'Aggregations', 'Indexes'],
+  },
+  {
+    name: 'MySQL',
+    category: 'Database',
+    level: 'Proficient',
+    iconName: 'Server',
+    description: 'Relational database schema design, ACID transactions, primary/foreign key relations, and query execution plan tuning.',
+    tags: ['Relational DB', 'ACID', 'Schema Design'],
+  },
+
+  // AI/ML
+  {
+    name: 'NumPy',
+    category: 'AI/ML',
+    level: 'Proficient',
+    iconName: 'Layers',
+    description: 'High-speed multidimensional array computations, vectorization, matrix algebra, and mathematical operations.',
+    tags: ['Matrices', 'Broadcasting', 'Linear Algebra'],
+  },
+  {
+    name: 'Pandas',
+    category: 'AI/ML',
+    level: 'Proficient',
+    iconName: 'Table',
+    description: 'Dataframe manipulation, data cleaning, feature engineering, missing value imputation, and statistical aggregation.',
+    tags: ['DataFrames', 'ETL', 'Feature Engineering'],
+  },
+  {
+    name: 'Matplotlib',
+    category: 'AI/ML',
+    level: 'Intermediate',
+    iconName: 'BarChart3',
+    description: 'Data visualization, distribution plots, scatter matrices, line graphs, and publication-ready exploratory figures.',
+    tags: ['Plots', 'Histograms', 'Visualization'],
+  },
+  {
+    name: 'ML Fundamentals',
+    category: 'AI/ML',
+    level: 'Intermediate',
+    iconName: 'BrainCircuit',
+    description: 'Supervised learning, classification (Logistic, Decision Trees, Random Forests), regression, model evaluation metrics, and cross-validation.',
+    tags: ['Scikit-learn', 'Supervised ML', 'Evaluation'],
+  },
+
+  // CS Fundamentals
+  {
+    name: 'DSA',
+    category: 'CS Fundamentals',
+    level: 'Advanced',
+    iconName: 'Network',
+    description: 'Arrays, Linked Lists, Stacks, Queues, Binary Trees, Heaps, Graph algorithms, Dynamic Programming, and Big-O analysis.',
+    tags: ['Time Complexity', 'Trees', 'Graphs', 'DP'],
+  },
+  {
+    name: 'OOP',
+    category: 'CS Fundamentals',
+    level: 'Proficient',
+    iconName: 'Boxes',
+    description: 'Encapsulation, Inheritance, Polymorphism, Abstraction, Design Patterns, and class hierarchies in C++ and Python.',
+    tags: ['Classes', 'Polymorphism', 'Encapsulation'],
+  },
+  {
+    name: 'DBMS',
+    category: 'CS Fundamentals',
+    level: 'Proficient',
+    iconName: 'HardDrive',
+    description: 'Relational algebra, normal forms (1NF to BCNF), transaction concurrency, two-phase locking, and crash recovery.',
+    tags: ['Normalization', 'Transactions', 'Concurrency'],
+  },
+
+  // Tools
+  {
+    name: 'Git',
+    category: 'Tools',
+    level: 'Proficient',
+    iconName: 'GitBranch',
+    description: 'Distributed version control, branching strategies, rebasing, merge conflict resolution, and atomic commit practices.',
+    tags: ['Branches', 'Rebase', 'Version Control'],
+  },
+  {
+    name: 'GitHub',
+    category: 'Tools',
+    level: 'Proficient',
+    iconName: 'Github',
+    description: 'Repository hosting, collaborative pull requests, issue tracking, CI/CD basic pipelines, and open-source workflows.',
+    tags: ['Repositories', 'Pull Requests', 'Collab'],
+  },
+  {
+    name: 'VS Code',
+    category: 'Tools',
+    level: 'Advanced',
+    iconName: 'TerminalSquare',
+    description: 'Custom debugging setups for C++ and Python, linter configurations, Git graph extensions, and optimized shortcuts.',
+    tags: ['Debugger', 'Extensions', 'Dev Environment'],
+  },
+];
+
+export const CERTIFICATES: Certificate[] = [
+  {
+    id: 'nptel-dsa-python',
+    title: 'Data Structures and Algorithms in Python',
+    issuer: 'NPTEL · IIT Madras / IIT Consortium',
+    issueDate: 'October 2024',
+    credentialId: 'NPTEL24CS89S23490123',
+    score: 'Elite Certification · Top 10% Bracket',
+    type: 'NPTEL',
+    description: 'Comprehensive 8-week rigorous academic certification assessing advanced algorithm design, asymptotic analysis, search trees, priority queues, shortest path graphs, and memoized dynamic programming in Python.',
+    topics: [
+      'Asymptotic Notation & Time Complexity',
+      'Divide and Conquer Algorithms',
+      'Breadth-First and Depth-First Search',
+      'Shortest Paths (Dijkstra, Bellman-Ford)',
+      'Dynamic Programming & Memoization',
+    ],
+  },
+  {
+    id: 'hackathon-participation',
+    title: 'Hackathon Participation Certificate',
+    issuer: 'REVA University Annual TechFest & Innovation Marathon',
+    issueDate: 'March 2025',
+    credentialId: 'REVA-HACK-2025-0418',
+    score: 'Finalist / Problem Solver Commendation',
+    type: 'Hackathon',
+    description: 'Awarded for conceptualizing and developing an AI-driven civic prototype within an intensive 24-hour sprint. Collaborated in an agile team, engineered frontend UI modules, and integrated machine learning prediction logic.',
+    topics: [
+      'Rapid Prototyping under 24hr Time Limit',
+      'Real-world Problem Statement Ideation',
+      'AI & Data-Driven Decision Support',
+      'Technical Presentation to Jury of Industry Experts',
+    ],
+  },
+];
+
+export const CODEFORCES_DATA: CodeforcesStats = {
+  handle: 'sumeet_hukkeri',
+  rating: 1420,
+  maxRating: 1465,
+  rank: 'Specialist',
+  maxRank: 'Specialist',
+  problemsSolved: 324,
+  contestsCount: 19,
+  contribution: 12,
+  accuracy: '79.2%',
+  topicBreakdown: [
+    { topic: 'Implementation', count: 96, percentage: 30 },
+    { topic: 'Math & Number Theory', count: 68, percentage: 21 },
+    { topic: 'Greedy Algorithms', count: 59, percentage: 18 },
+    { topic: 'Dynamic Programming', count: 44, percentage: 14 },
+    { topic: 'Graph Algorithms', count: 35, percentage: 11 },
+    { topic: 'Data Structures & Trees', count: 22, percentage: 6 },
+  ],
+  recentSubmissions: [
+    {
+      problem: '1850E - Cardboard for Pictures',
+      verdict: 'Accepted',
+      difficulty: 1100,
+      language: 'GNU C++20 (64)',
+      timeAgo: '2 days ago',
+    },
+    {
+      problem: '1873G - ABBC or BACB',
+      verdict: 'Accepted',
+      difficulty: 1300,
+      language: 'GNU C++20 (64)',
+      timeAgo: '4 days ago',
+    },
+    {
+      problem: '1899D - Yarik and Musical Notes',
+      verdict: 'Accepted',
+      difficulty: 1200,
+      language: 'GNU C++20 (64)',
+      timeAgo: '1 week ago',
+    },
+    {
+      problem: '1915E - Romantic Glasses',
+      verdict: 'Accepted',
+      difficulty: 1300,
+      language: 'GNU C++20 (64)',
+      timeAgo: '2 weeks ago',
+    },
+    {
+      problem: '1927D - Find the Different Ones!',
+      verdict: 'Accepted',
+      difficulty: 1300,
+      language: 'GNU C++20 (64)',
+      timeAgo: '3 weeks ago',
+    },
+  ],
+};
