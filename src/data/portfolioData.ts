@@ -17,6 +17,48 @@ export const PERSONAL_INFO = {
 
 export const PROJECTS: Project[] = [
   {
+    id: 'smartlib-ai',
+    title: 'SmartLib AI (BookLens) – Smart Library Management System',
+    subtitle: 'Full-Stack AI Library Platform · React + FastAPI + EasyOCR + Scikit-learn',
+    category: 'Machine Learning',
+    description: 'An AI-powered Smart Library Management System uniting a React + TypeScript Admin & Student portal (BookLens), a FastAPI + PostgreSQL backend, and a containerized 6-stage OCR & ML book classification microservice.',
+    longDescription: 'SmartLib AI automates academic library cataloging and student book discovery across a decoupled three-service architecture. Administrators upload physical book-cover photos through the React 18 / TypeScript frontend to FastAPI, which routes images to a Dockerized ML service on Google Cloud Run. A six-stage pipeline—OpenCV preprocessing (orientation, perspective correction, CLAHE), Sobel edge text-region detection, EasyOCR (PyTorch CPU inference), structured metadata extraction, Google Books & Open Library API matching, and a Scikit-learn TF-IDF (8,000 n-gram features) + Logistic Regression subject classifier—extracts title, author, ISBN, and top-3 subject predictions before persisting verified records into Supabase PostgreSQL.',
+    technologies: [
+      'React 18',
+      'TypeScript',
+      'Tailwind CSS 4',
+      'Vite 6',
+      'FastAPI',
+      'SQLAlchemy',
+      'PostgreSQL',
+      'EasyOCR',
+      'OpenCV',
+      'PyTorch',
+      'Scikit-learn',
+      'Docker',
+      'Cloud Run',
+    ],
+    metrics: [
+      { label: 'AI Pipeline', value: '6-Stage OCR + ML' },
+      { label: 'ML Classifier', value: 'TF-IDF + LogReg' },
+      { label: 'Architecture', value: 'Vercel + Cloud Run' },
+    ],
+    githubUrl: 'https://github.com/Somitsarkar2103/FULL-STACK-DEV',
+    demoType: 'smartlib',
+    previewImage: '/assets/smartlib-booklens.jpg',
+    highlights: [
+      'Built dual React 18 + TypeScript + Tailwind CSS 4 interfaces: an Admin dashboard (cover scanning, verification, availability, history) and the BookLens Student Portal (catalog exploration, branch/subject filters, reservations, notifications).',
+      'Engineered a FastAPI + SQLAlchemy + Pydantic REST backend with Supabase PostgreSQL, JWT authentication (python-jose), bcrypt password hashing, and Google Books / Open Library metadata matching.',
+      'Implemented a 6-stage OCR pipeline using OpenCV (CLAHE contrast enhancement, perspective correction, Sobel edge detection) and EasyOCR on PyTorch CPU inference with automatic rotation fallback.',
+      'Trained a Scikit-learn TF-IDF (unigrams/bigrams, 8,000 max features) + Logistic Regression subject classifier evaluated via 5-fold stratified CV with top-3 probability outputs and operator correction logging, deployed via Docker on Google Cloud Run.',
+    ],
+    imagePlaceholder: {
+      bgGradient: 'from-[#00D9A6]/20 via-emerald-500/10 to-[#0F141C]',
+      icon: 'BookOpen',
+      badge: 'FULL-STACK AI · OCR + FASTAPI + ML',
+    },
+  },
+  {
     id: 'foodhub',
     title: 'FoodHub – Food Ordering Website',
     subtitle: 'Responsive Web Application & Interactive Menu Ordering Experience',

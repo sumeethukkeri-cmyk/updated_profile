@@ -8,7 +8,8 @@ export interface Project {
   technologies: string[];
   metrics?: { label: string; value: string }[];
   githubUrl: string;
-  demoType: 'foodhub' | 'roadrisk' | 'cp';
+  demoType: 'smartlib' | 'foodhub' | 'roadrisk' | 'cp';
+  previewImage?: string;
   highlights: string[];
   imagePlaceholder: {
     bgGradient: string;

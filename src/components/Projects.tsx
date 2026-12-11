@@ -1,7 +1,7 @@
 import React from 'react';
 import { 
   Github, Play, UtensilsCrossed, 
-  ShieldAlert, Cpu, ArrowUpRight, CodeXml 
+  ShieldAlert, Cpu, ArrowUpRight, CodeXml, BookOpen 
 } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import { Project } from '../types';
@@ -13,6 +13,8 @@ interface ProjectsProps {
 export const Projects: React.FC<ProjectsProps> = ({ onOpenDemo }) => {
   const getProjectIcon = (iconName: string) => {
     switch (iconName) {
+      case 'BookOpen':
+        return <BookOpen className="w-8 h-8 text-[#00D9A6]" />;
       case 'UtensilsCrossed':
         return <UtensilsCrossed className="w-8 h-8 text-[#A3FF12]" />;
       case 'ShieldAlert':
@@ -40,7 +42,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenDemo }) => {
             Featured Work
           </h2>
           <p className="font-body-md text-[#94A3B8] max-w-3xl">
-            Three core engineering undertakings combining responsive web architecture, machine learning hazard intelligence, and algorithmic optimization.
+            Four core engineering undertakings combining full-stack AI systems, responsive web architecture, machine learning hazard intelligence, and algorithmic optimization.
           </p>
         </div>
 
@@ -168,17 +170,27 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenDemo }) => {
                       </div>
 
                       {/* Central Visual Showcase */}
-                      <div className="my-auto py-6 flex flex-col items-center justify-center text-center">
-                        <div className="w-16 h-16 rounded-2xl bg-[#080B10]/80 border border-[#1E2638] flex items-center justify-center mb-3 shadow-lg group-hover:scale-110 transition-transform">
-                          {getProjectIcon(project.imagePlaceholder.icon)}
+                      {project.previewImage ? (
+                        <div className="my-3 flex-1 rounded-lg overflow-hidden border border-[#1E2638] bg-[#080B10] relative">
+                          <img
+                            src={project.previewImage}
+                            alt={`${project.title} preview`}
+                            className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                          />
                         </div>
-                        <span className="font-title-md text-[#F1F5F9] title-hover-glow">
-                          {project.title.split('–')[0]}
-                        </span>
-                        <span className="font-mono-code text-xs text-[#94A3B8] mt-1">
-                          Click to Launch Interactive Sandbox
-                        </span>
-                      </div>
+                      ) : (
+                        <div className="my-auto py-6 flex flex-col items-center justify-center text-center">
+                          <div className="w-16 h-16 rounded-2xl bg-[#080B10]/80 border border-[#1E2638] flex items-center justify-center mb-3 shadow-lg group-hover:scale-110 transition-transform">
+                            {getProjectIcon(project.imagePlaceholder.icon)}
+                          </div>
+                          <span className="font-title-md text-[#F1F5F9] title-hover-glow">
+                            {project.title.split('–')[0]}
+                          </span>
+                          <span className="font-mono-code text-xs text-[#94A3B8] mt-1">
+                            Click to Launch Interactive Sandbox
+                          </span>
+                        </div>
+                      )}
 
                       {/* Bottom preview footer */}
                       <div className="pt-3 border-t border-[#1E2638]/80 flex items-center justify-between text-[11px] font-mono-code text-[#94A3B8]">

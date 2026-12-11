@@ -3,7 +3,8 @@ import {
   X, Play, RotateCcw, Plus, Minus, ShoppingBag, 
   ShieldAlert, Check, Copy, AlertTriangle, ArrowRight, 
   MapPin, CloudRain, Sun, CloudFog, Gauge, Eye, EyeOff, 
-  Terminal, CheckCircle2, ChevronRight, UtensilsCrossed, Cpu, Sparkles 
+  Terminal, CheckCircle2, ChevronRight, UtensilsCrossed, Cpu, Sparkles,
+  BookOpen, ScanText, Layers, Server, Database
 } from 'lucide-react';
 import { Project } from '../types';
 
@@ -42,6 +43,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({ project, onC
 
         {/* Modal Body Container */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-8 bg-[#0B0E13]">
+          {project.demoType === 'smartlib' && <SmartLibSimulator />}
           {project.demoType === 'foodhub' && <FoodHubSimulator />}
           {project.demoType === 'roadrisk' && <RoadRiskSimulator />}
           {project.demoType === 'cp' && <CPSimulator />}
@@ -726,6 +728,368 @@ const CPSimulator: React.FC = () => {
         )}
 
       </div>
+    </div>
+  );
+};
+
+/* -------------------------------------------------------------
+ * 4. SmartLib AI (BookLens) OCR & ML Classification Simulator
+ * ------------------------------------------------------------- */
+const SMARTLIB_SAMPLE_BOOKS = [
+  {
+    id: 'ai-russell',
+    title: 'Artificial Intelligence: A Modern Approach',
+    author: 'Stuart Russell & Peter Norvig',
+    publisher: 'Pearson',
+    isbn: '978-0134610993',
+    branch: 'Artificial Intelligence and Machine Learning',
+    ocrRaw: 'ARTIFICIAL INTELLIGENCE\nA MODERN APPROACH\nSTUART RUSSELL · PETER NORVIG\nPEARSON',
+    predictions: [
+      { category: 'Data Science & AI', confidence: 88 },
+      { category: 'Computer Science', confidence: 9 },
+      { category: 'Mathematics', confidence: 3 },
+    ],
+    sourceMatch: 'Google Books API + Open Library Verified',
+  },
+  {
+    id: 'cv-python',
+    title: 'Programming Computer Vision with Python',
+    author: 'Jan Erik Solem',
+    publisher: "O'Reilly Media",
+    isbn: '978-1449316549',
+    branch: 'Artificial Intelligence and Machine Learning',
+    ocrRaw: 'PROGRAMMING COMPUTER VISION WITH PYTHON\nTOOLS AND ALGORITHMS FOR ANALYZING IMAGES\nJAN ERIK SOLEM',
+    predictions: [
+      { category: 'Computer Vision & AI', confidence: 84 },
+      { category: 'Computer Science', confidence: 12 },
+      { category: 'Signal Processing', confidence: 4 },
+    ],
+    sourceMatch: 'Google Books API Verified',
+  },
+  {
+    id: 'dl-scratch',
+    title: 'Deep Learning from Scratch',
+    author: 'Seth Weidman',
+    publisher: "O'Reilly Media",
+    isbn: '978-1492041412',
+    branch: 'Artificial Intelligence and Machine Learning',
+    ocrRaw: 'DEEP LEARNING FROM SCRATCH\nBUILDING WITH PYTHON FROM FIRST PRINCIPLES\nSETH WEIDMAN',
+    predictions: [
+      { category: 'Data Science & AI', confidence: 91 },
+      { category: 'Computer Science', confidence: 6 },
+      { category: 'Statistics', confidence: 3 },
+    ],
+    sourceMatch: 'Open Library + Google Books Verified',
+  },
+  {
+    id: 'web-tech',
+    title: 'Introduction to Web Technology',
+    author: 'Tanweer Alam',
+    publisher: 'Khanna Books',
+    isbn: '978-9386173157',
+    branch: 'Information Science and Engineering',
+    ocrRaw: 'INTRODUCTION TO WEB TECHNOLOGY\nTANWEER ALAM\nKHANNA BOOKS',
+    predictions: [
+      { category: 'Web Engineering & CS', confidence: 86 },
+      { category: 'Information Science', confidence: 10 },
+      { category: 'Software Systems', confidence: 4 },
+    ],
+    sourceMatch: 'Open Library API Verified',
+  },
+];
+
+const PIPELINE_STAGES = [
+  {
+    step: '01',
+    name: 'Image Preprocessing',
+    file: 'ml/preprocessing.py',
+    detail: 'EXIF orientation fix, cover detection & crop, perspective correction, denoising, and CLAHE contrast enhancement.',
+  },
+  {
+    step: '02',
+    name: 'Text-Region Detection',
+    file: 'ml/text_detection.py',
+    detail: 'OpenCV Sobel edge gradients, adaptive thresholding, and morphological ops to isolate text bounding boxes.',
+  },
+  {
+    step: '03',
+    name: 'OCR Text Recognition',
+    file: 'ml/ocr.py',
+    detail: 'EasyOCR + PyTorch (CPU inference) extracts English text with confidence scores and rotated-image fallback.',
+  },
+  {
+    step: '04',
+    name: 'Metadata Extraction',
+    file: 'ml/metadata_extraction.py',
+    detail: 'Parses structured Title, Author, Publisher, ISBN, and Edition tokens from OCR output.',
+  },
+  {
+    step: '05',
+    name: 'Book Identification',
+    file: 'ml/book_identification.py',
+    detail: 'Queries Google Books API and Open Library API to verify ISBNs and enrich bibliographic metadata.',
+  },
+  {
+    step: '06',
+    name: 'Subject Classification',
+    file: 'ml/classification.py',
+    detail: 'TF-IDF (1–2 n-grams, 8,000 max features) + Logistic Regression predicts top-3 academic categories.',
+  },
+];
+
+const SmartLibSimulator: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<'pipeline' | 'architecture'>('pipeline');
+  const [selectedBookIdx, setSelectedBookIdx] = useState(0);
+  const [activeStage, setActiveStage] = useState(5);
+
+  const book = SMARTLIB_SAMPLE_BOOKS[selectedBookIdx];
+
+  return (
+    <div className="space-y-6">
+      {/* Header Banner */}
+      <div className="p-4 rounded-xl bg-[#0F141C] border border-[#1E2638] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span className="text-xs font-mono-code text-[#00D9A6] uppercase tracking-wider block">
+            3-SERVICE FULL-STACK AI SYSTEM · BOOKLENS
+          </span>
+          <h3 className="font-space text-lg font-bold text-[#F1F5F9]">
+            SmartLib AI — OCR Book Scanner & Subject Classification Pipeline
+          </h3>
+          <p className="text-xs text-[#94A3B8] mt-1 font-sans">
+            React 18 + TypeScript Frontend · FastAPI + Supabase PostgreSQL Backend · Dockerized EasyOCR + Scikit-learn ML Service on Cloud Run.
+          </p>
+        </div>
+        <div className="flex items-center gap-2 text-xs font-mono-code text-[#A3FF12] shrink-0">
+          <BookOpen className="w-4 h-4 text-[#00D9A6]" />
+          <span>6-Stage Pipeline</span>
+        </div>
+      </div>
+
+      {/* View Switch Tabs */}
+      <div className="flex gap-2 border-b border-[#1E2638] pb-3">
+        <button
+          onClick={() => setActiveTab('pipeline')}
+          className={`px-3.5 py-1.5 rounded-lg text-xs font-space font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
+            activeTab === 'pipeline'
+              ? 'bg-[#A3FF12] text-[#080B10] font-semibold'
+              : 'bg-[#0F141C] text-[#94A3B8] hover:text-[#F1F5F9]'
+          }`}
+        >
+          <ScanText className="w-3.5 h-3.5" />
+          <span>OCR & ML Pipeline Simulator</span>
+        </button>
+        <button
+          onClick={() => setActiveTab('architecture')}
+          className={`px-3.5 py-1.5 rounded-lg text-xs font-space font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
+            activeTab === 'architecture'
+              ? 'bg-[#A3FF12] text-[#080B10] font-semibold'
+              : 'bg-[#0F141C] text-[#94A3B8] hover:text-[#F1F5F9]'
+          }`}
+        >
+          <Layers className="w-3.5 h-3.5" />
+          <span>BookLens UI & Deployment Stack</span>
+        </button>
+      </div>
+
+      {activeTab === 'pipeline' ? (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Left: Sample Book Selector & 6-Stage Pipeline */}
+          <div className="lg:col-span-7 space-y-4">
+            <div className="p-4 rounded-xl bg-[#0F141C] border border-[#1E2638] space-y-3">
+              <span className="text-xs font-mono-code text-[#94A3B8] uppercase tracking-wider block">
+                1. Select Sample Physical Book Cover Scan
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {SMARTLIB_SAMPLE_BOOKS.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    onClick={() => setSelectedBookIdx(idx)}
+                    className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer ${
+                      selectedBookIdx === idx
+                        ? 'bg-[#151C26] border-[#A3FF12] text-[#F1F5F9]'
+                        : 'bg-[#080B10] border-[#1E2638] text-[#94A3B8] hover:border-[#475569]'
+                    }`}
+                  >
+                    <div className="font-space font-semibold text-xs truncate">{item.title}</div>
+                    <div className="font-mono-code text-[10px] text-[#00D9A6] mt-0.5 truncate">
+                      {item.author}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* 6-Stage Pipeline Inspector */}
+            <div className="p-4 rounded-xl bg-[#0F141C] border border-[#1E2638] space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono-code text-[#94A3B8] uppercase tracking-wider">
+                  2. Inspect 6-Stage Recognition Pipeline
+                </span>
+                <span className="text-[11px] font-mono-code text-[#00D9A6]">
+                  ml/pipeline.py
+                </span>
+              </div>
+
+              <div className="space-y-2">
+                {PIPELINE_STAGES.map((stage, idx) => {
+                  const isActive = activeStage === idx;
+                  return (
+                    <button
+                      key={stage.step}
+                      onClick={() => setActiveStage(idx)}
+                      className={`w-full p-2.5 rounded-lg border text-left transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-[#151C26] border-[#00D9A6]/70'
+                          : 'bg-[#080B10] border-[#1E2638] hover:border-[#475569]'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[11px] font-mono-code text-[#A3FF12] font-bold">
+                            {stage.step}
+                          </span>
+                          <span className="font-space font-semibold text-xs text-[#F1F5F9]">
+                            {stage.name}
+                          </span>
+                        </div>
+                        <span className="text-[10px] font-mono-code text-[#94A3B8]">
+                          {stage.file}
+                        </span>
+                      </div>
+                      {isActive && (
+                        <p className="text-xs text-[#94A3B8] mt-1.5 font-sans leading-relaxed">
+                          {stage.detail}
+                        </p>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: OCR Output, External Verification & ML Predictions */}
+          <div className="lg:col-span-5 space-y-4">
+            {/* EasyOCR Raw Text Block */}
+            <div className="p-4 rounded-xl bg-[#0F141C] border border-[#1E2638] space-y-2">
+              <div className="flex items-center justify-between text-xs font-mono-code">
+                <span className="text-[#00D9A6]">EASYOCR RAW EXTRACTION</span>
+                <span className="text-[#94A3B8]">PyTorch CPU</span>
+              </div>
+              <pre className="p-3 rounded-lg bg-[#080B10] border border-[#1E2638] text-[11px] font-mono-code text-[#e1e2ea] whitespace-pre-wrap leading-relaxed">
+                {book.ocrRaw}
+              </pre>
+            </div>
+
+            {/* Structured Metadata + API Match */}
+            <div className="p-4 rounded-xl bg-[#0F141C] border border-[#1E2638] space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-mono-code">
+                <span className="text-[#A3FF12]">VERIFIED METADATA</span>
+                <span className="text-[#00D9A6] text-[10px]">{book.sourceMatch}</span>
+              </div>
+              <div className="space-y-1.5 text-xs">
+                <div className="flex justify-between gap-2 border-b border-[#1E2638]/60 pb-1">
+                  <span className="text-[#94A3B8] font-mono-code">TITLE</span>
+                  <span className="text-[#F1F5F9] font-medium text-right">{book.title}</span>
+                </div>
+                <div className="flex justify-between gap-2 border-b border-[#1E2638]/60 pb-1">
+                  <span className="text-[#94A3B8] font-mono-code">AUTHOR</span>
+                  <span className="text-[#F1F5F9] text-right">{book.author}</span>
+                </div>
+                <div className="flex justify-between gap-2 border-b border-[#1E2638]/60 pb-1">
+                  <span className="text-[#94A3B8] font-mono-code">PUBLISHER</span>
+                  <span className="text-[#F1F5F9] text-right">{book.publisher}</span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-[#94A3B8] font-mono-code">ISBN-13</span>
+                  <span className="text-[#00D9A6] font-mono-code">{book.isbn}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Top-3 Scikit-learn Predictions */}
+            <div className="p-4 rounded-xl bg-[#0F141C] border border-[#1E2638] space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono-code text-[#A3FF12]">
+                  TF-IDF + LOGISTIC REGRESSION (TOP-3)
+                </span>
+                <span className="text-[10px] font-mono-code text-[#94A3B8]">
+                  Illustrative output
+                </span>
+              </div>
+              <div className="space-y-2.5">
+                {book.predictions.map((pred, pIdx) => (
+                  <div key={pred.category} className="space-y-1">
+                    <div className="flex justify-between text-xs">
+                      <span className={pIdx === 0 ? 'text-[#F1F5F9] font-semibold' : 'text-[#94A3B8]'}>
+                        {pred.category}
+                      </span>
+                      <span className="font-mono-code text-[#A3FF12]">{pred.confidence}%</span>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-[#080B10] overflow-hidden">
+                      <div
+                        className={`h-full rounded-full ${pIdx === 0 ? 'bg-[#A3FF12]' : 'bg-[#00D9A6]/60'}`}
+                        style={{ width: `${pred.confidence}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[11px] text-[#94A3B8] pt-1 border-t border-[#1E2638]">
+                Admin corrections are logged to <code className="text-[#00D9A6]">operator_corrections.jsonl</code> for future supervised retraining runs.
+              </p>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-6">
+          {/* Student UI Screenshot */}
+          <div className="rounded-xl overflow-hidden border border-[#1E2638] bg-[#0F141C]">
+            <div className="px-4 py-2.5 bg-[#080B10] border-b border-[#1E2638] flex items-center justify-between text-xs font-mono-code">
+              <span className="text-[#F1F5F9]">booklens. — Student Catalog Interface</span>
+              <span className="text-[#00D9A6]">React 18 · TypeScript · Tailwind CSS 4</span>
+            </div>
+            <img
+              src="/assets/smartlib-booklens.jpg"
+              alt="BookLens Student Catalog UI showing branch filters and available academic books"
+              className="w-full max-h-[380px] object-cover object-top"
+            />
+          </div>
+
+          {/* 3-Service Deployment Breakdown */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-4 rounded-xl bg-[#0F141C] border border-[#1E2638] space-y-2">
+              <div className="flex items-center gap-2 text-[#A3FF12] font-space font-semibold text-sm">
+                <Layers className="w-4 h-4" />
+                <span>Frontend · Vercel</span>
+              </div>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">
+                React 18, TypeScript, Vite 6, Tailwind CSS 4, React Router & Lucide React powering both the Admin verification dashboard and BookLens Student Portal.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[#0F141C] border border-[#1E2638] space-y-2">
+              <div className="flex items-center gap-2 text-[#00D9A6] font-space font-semibold text-sm">
+                <Database className="w-4 h-4" />
+                <span>Backend · Vercel + Supabase</span>
+              </div>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">
+                FastAPI + Uvicorn REST API with SQLAlchemy ORM, Pydantic validation, Supabase PostgreSQL, JWT (`python-jose`), `bcrypt` hashing, and HTTPX service calls.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[#0F141C] border border-[#1E2638] space-y-2">
+              <div className="flex items-center gap-2 text-[#A3FF12] font-space font-semibold text-sm">
+                <Server className="w-4 h-4" />
+                <span>ML Service · Cloud Run</span>
+              </div>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">
+                Dockerized Python service running OpenCV, EasyOCR + PyTorch (CPU), and Scikit-learn TF-IDF + Logistic Regression separately from serverless API limits.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

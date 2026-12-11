@@ -34,17 +34,22 @@ TECHNICAL SKILLS
 - Developer Tools: Git, GitHub, VS Code, Linux/Bash, Streamlit
 
 FEATURED PROJECTS
-1. FoodHub – Food Ordering Website
+1. SmartLib AI (BookLens) – Smart Library Management System
+   Tech: React 18, TypeScript, Tailwind CSS 4, FastAPI, PostgreSQL, EasyOCR, OpenCV, PyTorch, Scikit-learn, Docker
+   - Built a 3-tier AI library platform with Admin verification & BookLens Student Portal on React + FastAPI + Supabase PostgreSQL.
+   - Engineered a 6-stage OpenCV + EasyOCR + TF-IDF/Logistic Regression pipeline deployed via Docker on Google Cloud Run.
+
+2. FoodHub – Food Ordering Website
    Tech: HTML5, CSS3, JavaScript
    - Designed a responsive multi-category food ordering interface with semantic markup and CSS3 layout techniques.
    - Built dynamic cart calculation and interactive meal selection states with sub-second page performance.
 
-2. AI-Based Road Risk Analysis
+3. AI-Based Road Risk Analysis
    Tech: Python, Pandas, NumPy, Scikit-learn, Streamlit, Folium
    - Trained machine learning classification algorithms to predict segment-level road accident risks using multi-factor telemetry.
    - Visualized dynamic geospatial risk heatmaps on interactive Folium map layers embedded into a Streamlit dashboard.
 
-3. Competitive Programming Journey
+4. Competitive Programming Journey
    Tech: C++, DSA, Algorithms, STL
    - Solved 320+ algorithmic challenges on Codeforces and LeetCode covering Dynamic Programming, Graph Theory, and Greedy heuristics.
    - Attained Codeforces Specialist rating (1420) through rigorous time-complexity optimization.
@@ -61,7 +66,7 @@ CERTIFICATIONS & ACHIEVEMENTS
   };
 
   const handleDownloadText = () => {
-    const text = `SUMEET HUKKERI - RESUME\nEmail: ${PERSONAL_INFO.email}\nGitHub: ${PERSONAL_INFO.github}\nLinkedIn: ${PERSONAL_INFO.linkedin}\n\nEDUCATION: REVA University, B.Tech AIML (2023-2027)\nSKILLS: C++, Python, HTML/CSS, JS, SQL, MySQL, NumPy, Pandas, Scikit-learn, DSA, OOP, DBMS, Git\nPROJECTS: FoodHub, AI-Based Road Risk Analysis, Competitive Programming in C++\nACHIEVEMENTS: NPTEL Elite in Python DSA, Codeforces Specialist (1420)`;
+    const text = `SUMEET HUKKERI - RESUME\nEmail: ${PERSONAL_INFO.email}\nGitHub: ${PERSONAL_INFO.github}\nLinkedIn: ${PERSONAL_INFO.linkedin}\n\nEDUCATION: REVA University, B.Tech AIML (2023-2027)\nSKILLS: C++, Python, HTML/CSS, JS, SQL, MySQL, NumPy, Pandas, Scikit-learn, DSA, OOP, DBMS, Git\nPROJECTS: SmartLib AI (BookLens), FoodHub, AI-Based Road Risk Analysis, Competitive Programming in C++\nACHIEVEMENTS: NPTEL Elite in Python DSA, Codeforces Specialist (1420)`;
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
